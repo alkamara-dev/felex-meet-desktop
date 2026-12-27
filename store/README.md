@@ -10,6 +10,7 @@ The existing installer release (`release.yml`, `FELEX-Meet-Setup.exe`) is not to
 - `electron-builder.store.js`: the Store build settings (an AppX package; the three identity values come from Partner Center).
 - `make-assets.ps1`: regenerates the Store logos in `build/appx/` from `build/icon.png`.
 - `LISTING.md`: the text for the Store page, ready to paste.
+- `SUBMISSION.md`: what to enter in each part of the submission form, with the reviewer notes.
 - `screenshots/`: Store screenshots (1920 x 1080). Add one of the real app in a meeting before you submit if you can.
 - `.github/workflows/store.yml`: builds the package on GitHub (Actions > Store package > Run workflow).
 - `src/main.js` knows when it is running from the Store (`process.windowsStore`): it turns off the built-in updater (the Store updates it)
@@ -44,7 +45,7 @@ The existing installer release (`release.yml`, `FELEX-Meet-Setup.exe`) is not to
 
 ## Things to know
 - The Store has a quality rule (policy 10.1.4) about apps that add little beyond a website. FELEX Connect adds a real screen and window picker for
-  sharing, its own window and taskbar icon, and notifications; the listing says so honestly. If certification is refused, the message says why;
+  sharing, and its own window and taskbar icon; the listing says so honestly. If certification is refused, the message says why;
   fix and resubmit. The direct installer keeps working either way.
 - Signing the direct installer instead (so the GitHub download also stops warning) costs money and still needs download volume to build
   SmartScreen reputation: Microsoft's current guidance is that EV certificates no longer skip that. Not needed if the Store route works.

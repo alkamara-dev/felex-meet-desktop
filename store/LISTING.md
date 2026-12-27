@@ -23,7 +23,7 @@ What you can do:
 - Move a meeting from your computer to your phone: if you are already in a meeting on another device, you can move it to this one, or join from both.
 - Sign in with your email, a passkey, an authenticator app, or Google.
 
-This Windows app opens FELEX Connect in its own window with its own taskbar icon, and handles screen sharing and notifications natively. Your meetings, account and team are the same as on meet.felexuss.com in any browser and on your phone.
+This Windows app opens FELEX Connect in its own window with its own taskbar icon, and has its own screen and window picker for sharing. Your meetings, account and team are the same as on meet.felexuss.com in any browser and on your phone.
 
 FELEX Connect was previously called FELEX Meet. Existing accounts and meeting links work as before.
 
@@ -42,7 +42,7 @@ FELEX Connect is free to use while its Pro features are free, with no credit car
 
 **Pricing:** Free
 
-**Screenshots:** use `screenshots/1-home.png` to `4-get-the-app.png` (1920 x 1080). Add at least one of the app during a meeting (screen share picker, a meeting with two people) if you can; the Store likes real in-app screens.
+**Screenshots:** upload the three images in `screenshots/` (1920 x 1080). Add one of a real meeting, taken in the app, if you can: Microsoft recommends four or more.
 
 **Notes for certification (reviewers only, Partner Center "Notes for certification"):**
 FELEX Connect signs in with an email and password, an emailed link, a passkey, or Google. To test, sign in with this test account: <email> / <password> (create a throwaway FELEX Connect account at meet.felexuss.com and put its details here, in Partner Center only). To try a meeting, choose "New meeting now", then "Start meeting". Sign-in with Google and passkeys opens your default browser (Microsoft Edge or another) and returns to the app with a short confirmation code, because Google does not allow sign-in inside app windows. Camera and microphone are asked for when joining a meeting. The app does not update itself in this Store version: the Store updates it.

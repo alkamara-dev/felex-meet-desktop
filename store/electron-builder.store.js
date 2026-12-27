@@ -40,6 +40,9 @@ module.exports = {
       "en-US"
     ],
     "backgroundColor": "#020617",
-    "showNameOnTiles": false
+    "showNameOnTiles": false,
+    // Without these, electron-builder says the app was tested on a 2016 build of Windows 10.
+    "minVersion": "10.0.17763.0",
+    "maxVersionTested": "10.0.26100.0"
   }
 };
