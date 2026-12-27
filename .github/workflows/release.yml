@@ -24,7 +24,19 @@ jobs:
           v=$(node -p "require('./package.json').version")
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "package.json is $v but the tag is $GITHUB_REF_NAME"; exit 1; }
       - run: npm ci
-      - name: Build and publish
-        run: npx electron-builder --win --publish always
+      - name: Build the installer
+        run: npx electron-builder --win --publish never
+      # One step publishes all three files together. electron-builder's own publishing uploads them in parallel, and for
+      # v1.1.0 that created two releases with the files split between them.
+      - name: Publish the release
+        shell: bash
+        run: |
+          cd release
+          for f in FELEX-Meet-Setup.exe FELEX-Meet-Setup.exe.blockmap latest.yml; do
+            [ -s "$f" ] || { echo "release/$f is missing, so nothing was published"; exit 1; }
+          done
+          gh release create "$GITHUB_REF_NAME" FELEX-Meet-Setup.exe FELEX-Meet-Setup.exe.blockmap latest.yml \
+            --verify-tag --latest --title "${GITHUB_REF_NAME#v}" --notes ""
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
